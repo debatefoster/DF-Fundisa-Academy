@@ -254,6 +254,28 @@ body:not(.print-cert)::before{content:"Notes and tests cannot be printed.";displ
 .spc label.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin:4px 0;color:var(--ink)}.spc label.chk input{width:auto}
 .spc .absent{color:var(--bad)}
 @media(max-width:720px){.spc .cols{grid-template-columns:1fr}}
+
+/* find and jump */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pnav{position:sticky;z-index:4;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:8px;margin-bottom:18px}
+.pchips{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.pchips::-webkit-scrollbar{display:none}
+.pchips button{border:0;background:none;color:var(--navy);font-weight:700;font-size:15.5px;padding:10px 13px;border-radius:9px;white-space:nowrap;flex:none}.pchips button:hover{background:var(--mist)}.pchips button.on{background:var(--navy);color:#fff}
+.pchips em{font-style:normal;display:inline-block;margin-left:7px;min-width:21px;padding:0 6px;border-radius:7px;background:var(--gold2);color:var(--navy2);font-size:13.5px;line-height:20px;text-align:center}.pchips em[hidden]{display:none}
+.parr{border:0;background:var(--mist);color:var(--navy);width:34px;height:40px;border-radius:9px;font-size:24px;line-height:1;flex:none}.parr:hover{background:#E1E8F3}
+.pfind{position:relative;flex:none}.pfind>.i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}.pfind input{padding:9px 12px 9px 38px;height:42px}.pnav .pfind{width:310px}
+#pres{position:absolute;left:-1px;top:calc(100% + 8px);width:min(440px,calc(100vw - 36px));max-height:min(62vh,520px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(11,37,69,.24);padding:8px}
+#pres button{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:10px;color:var(--ink);font-size:16px;line-height:1.3}#pres button:hover,#pres button.on{background:#E9F0FB}#pres b{display:block;color:var(--navy)}#pres small{font-size:14.5px;color:var(--mute)}
+#pres .av{width:38px;height:38px;font-size:13px}.gl{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#E6EDF8;color:var(--royal)}.pgr{font-weight:700;font-size:14.5px;color:var(--mute);padding:8px 8px 2px}.pmore{padding:8px;font-size:15px;color:var(--mute)}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}.flt .pfind{flex:1 1 230px;max-width:360px}.flt select{width:auto;max-width:190px;height:42px;padding:8px 10px;font-size:15.5px}.fh{display:none!important}
+.sbox{max-height:460px;overflow:auto;position:relative}.sbox th{position:sticky;top:-1px;background:#fff;z-index:1;box-shadow:inset 0 -1.5px #C6D0DF,0 -2px #fff}
+.nm{font:inherit;border:0;background:none;padding:0;font-weight:700;color:var(--navy);text-align:left;text-decoration:underline;text-decoration-color:#B9C6DA;text-underline-offset:3px}.nm:hover{text-decoration-color:var(--royal)}
+.pcard{display:flex;gap:16px;align-items:center}.pcard .av{width:74px;height:74px;font-size:23px}.kv{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kv span{color:var(--mute)}.kv b{color:var(--navy);overflow-wrap:anywhere}
+@keyframes found{0%,55%{box-shadow:0 0 0 3px var(--gold2)}}@keyframes foundr{0%,55%{background-color:#FFF3CF}}.found{animation:found 2.4s ease-out;border-radius:16px}.srow.found,tr.found{animation-name:foundr;border-radius:0}
+.pnav.stuck{border-top-left-radius:0;border-top-right-radius:0}
+@media(max-width:760px){.pnav{flex-wrap:wrap;gap:6px;padding:7px;margin-inline:-6px}.pnav .pfind{width:100%}.parr{display:none}.pchips button{padding:9px 12px}.pnav.has .pchips{flex-basis:100%}.flt .pfind{max-width:none;flex-basis:100%}.flt select{flex:1 1 120px;max-width:none}.kv{grid-template-columns:112px 1fr}}
+@media(max-width:760px){#portal .panel>table.tb{display:block;overflow-x:auto}}
+.sbox table.tb{border-collapse:separate;border-spacing:0}
+@media(max-width:760px){.nm:has(.av){display:flex;align-items:center;line-height:1.25;text-decoration:none}.nm .av{flex:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Debate Foster Fundisa Academy", "alternateName": ["DF Fundisa Academy", "Fundisa Academy"], "url": "https://academy.debatefoster.org/", "logo": "https://academy.debatefoster.org/icon-512.png", "slogan": "Democratizing Debate Access", "email": "info@debatefoster.org", "parentOrganization": {"@type": "Organization", "name": "Debate Foster"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Debate Foster Fundisa Academy", "alternateName": "DF Fundisa Academy", "url": "https://academy.debatefoster.org/"}</script>
@@ -845,7 +867,7 @@ function signInModal() {
 }
 function signOut() {
   if (S.tok) api('logout', S.tok).catch(() => {});
-  S.tok = S.role = null; S.name = S.code = ''; S.enterMsg = ''; S.after = null; S.viewAs = ''; S.asstMode = false; S.who = null; try { sessionStorage.clear(); } catch (e) {}
+  S.tok = S.role = null; S.name = S.code = ''; S.enterMsg = ''; S.after = null; S.viewAs = ''; S.asstMode = false; S.who = null; DFN.out(); try { sessionStorage.clear(); } catch (e) {}
   $('#portal').hidden = true; $('#portal').innerHTML = ''; document.body.style.overflow = ''; const b = $('#signin'); if (b) b.textContent = 'Sign in';
 }
 function portalFrame(inner, who, role) {
@@ -927,7 +949,7 @@ ${certPanel(((S.who || {}).graduated || []).filter(y => !d.viewing && (!d.certif
 <div class="panel"><h3>My sessions</h3>${rows}</div>
 <div class="panel"><h3>My group: ${esc(p.group)}</h3>${mates}<div style="margin-top:12px"><button class="btn navy sm" data-dc>Open Discord</button></div></div></div>`, S.name, d.viewing ? 'Admin view' : 'Foster');
     $('#entermsg').innerHTML = S.enterMsg || '';
-    wireFoster(d); wireExtras(x);
+    wireFoster(d); wireExtras(x); DFN.foster(d);
   });
 }
 function wireFoster(d) {
@@ -936,7 +958,7 @@ function wireFoster(d) {
   $$('[data-t]', P).forEach(b => b.onclick = () => testIntro(+b.dataset.t));
   $$('[data-a]', P).forEach(b => b.onclick = () => assignmentModal(d.sessions.find(s => s.no === +b.dataset.a)));
   wireCerts(P);
-  const vb = $('#vback', P); if (vb) vb.onclick = () => { S.viewAs = ''; openPortal(); };
+  const vb = $('#vback', P); if (vb) vb.onclick = () => { S.viewAs = ''; S.back = 'Fosters'; openPortal(); };
   const vc = $('#vci', P); if (vc) vc.onclick = () => api('adminCheckIn', S.tok, S.code2 || (d.profile.code), +$('#vsess', P).value).then(r => { toast(r.message); loadFoster(); }).catch(e => toast(e.message));
   const enb = $('#enter', P); if (enb) enb.onclick = e => {
     const b = e.currentTarget; b.innerHTML = spin + ' Checking in'; b.disabled = true;
@@ -1040,7 +1062,7 @@ function loadCoach() {
 <div class="wrap pbody"><div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="av" style="width:74px;height:74px;font-size:26px">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(initials(p.name))}</div><div style="flex:1;min-width:230px"><h3 style="margin:0">${esc(p.name)}</h3><div class="meta">${esc(p.title)}, ${esc(p.email)}${p.phone ? ', ' + esc(p.phone) : ''}</div><p style="margin:8px 0 0;font-size:14.5px">${p.bio ? esc(p.bio) : '<span class="meta">No bio yet. Add one in the Staff tab of the Academy sheet.</span>'}</p></div></div>
 <div class="panel"><h3>${d.role === 'admin' ? 'All sessions' : 'My sessions'}</h3><div class="pgrid" style="margin-bottom:14px"><div class="tile"><b>${st.assigned}</b><span>Assigned</span></div><div class="tile"><b style="color:var(--ok)">${st.completed}</b><span>Completed</span></div><div class="tile"><b style="color:var(--bad)">${st.pending}</b><span>Pending</span></div></div>${d.next ? `<div class="msg info" style="margin-bottom:8px">Next: Session ${d.next.no}, ${esc(d.next.dateLong)}, ${esc(d.next.title)}</div>` : ''}${rows}</div>
 ${coachPanels(cx)}${d.role === 'admin' ? '<div class="panel"><h3>Registrations</h3><div id="regs" class="dk">' + spin + '</div></div>' : ''}</div>`, p.name, d.role === 'admin' ? 'Admin' : d.role === 'assistant' ? 'Assistant Coach' : 'Foster Coach');
-    wireCoach(d); wireCoachExtras(cx);
+    wireCoach(d); wireCoachExtras(cx); DFN.staff(d, cx);
     if (S.asstMode) { const w = $('#portal .who'); if (w) { w.insertAdjacentHTML('beforeend', ' &nbsp; <a href="#" id="abk2">Graduate page</a>'); $('#abk2').onclick = e => { e.preventDefault(); S.asstMode = false; openPortal(); }; } }
   });
 }
@@ -1049,12 +1071,13 @@ function wireCoach(d) {
   $$('[data-n]', P).forEach(b => b.onclick = () => openNotes(+b.dataset.n));
   $$('[data-r]', P).forEach(b => b.onclick = () => {
     const dl = openModal('<div style="padding:50px;text-align:center" class="dk">' + spin + '</div>', 'wide');
-    api('sessionRoster', S.tok, +b.dataset.r).then(rs => { dl.innerHTML = `<button class="x">&times;</button><div class="hd"><h3 style="color:var(--navy)">Session ${b.dataset.r} roster, ${rs.filter(x => x.present).length}/${rs.length} present</h3></div><div class="bd"><table class="tb"><tr><th>Code</th><th>Name</th><th>Group</th><th>Status</th></tr>${rs.map(x => `<tr><td>${esc(x.code)}</td><td><span class="av">${x.photo ? `<img src="${x.photo}" alt="">` : esc(initials(x.name))}</span>${esc(x.name)}</td><td>${esc(x.group)}</td><td>${x.present ? '<span class="st done">Present ' + esc(x.at.slice(11, 16)) + '</span>' : '<span class="st blk">Absent</span>'}</td></tr>`).join('')}</table></div>`; $('.x', dl).onclick = closeModal; }).catch(e => { toast(e.message); closeModal(); });
+    api('sessionRoster', S.tok, +b.dataset.r).then(rs => { dl.innerHTML = `<button class="x">&times;</button><div class="hd"><h3 style="color:var(--navy)">Session ${b.dataset.r} roster, ${rs.filter(x => x.present).length}/${rs.length} present</h3></div><div class="bd"><table class="tb"><tr><th>Code</th><th>Name</th><th>Group</th><th>Status</th></tr>${rs.map(x => `<tr><td>${esc(x.code)}</td><td><span class="av">${x.photo ? `<img src="${x.photo}" alt="">` : esc(initials(x.name))}</span>${esc(x.name)}</td><td>${esc(x.group)}</td><td>${x.present ? '<span class="st done">Present ' + esc(x.at.slice(11, 16)) + '</span>' : '<span class="st blk">Absent</span>'}</td></tr>`).join('')}</table></div>`; $('.x', dl).onclick = closeModal; DFN.roster(dl, rs); }).catch(e => { toast(e.message); closeModal(); });
   });
   $$('[data-m]', P).forEach(b => b.onclick = () => mark(+b.dataset.m));
   $$('[data-o]', P).forEach(b => b.onclick = () => api('reopenSession', S.tok, +b.dataset.o).then(r => { toast(r.message); loadCoach(); }).catch(e => toast(e.message)));
   if (d.role === 'admin') api('adminOverview', S.tok).then(o => {
-    $('#regs').innerHTML = o.regs.length ? `<div style="overflow:auto"><table class="tb"><tr><th>When</th><th>Type</th><th>Name</th><th>School</th><th>Ref</th><th>Status</th><th></th></tr>${o.regs.map(r => `<tr><td>${esc(r.when.slice(0, 10))}</td><td>${esc(r.type)}</td><td>${esc(r.name)}<div class="meta">${esc(r.email)}</div></td><td>${esc(r.school)}</td><td>${esc(r.ref || '-')}</td><td>${r.status === 'Approved' ? '<span class="st done">' + esc(r.code) + ', ' + esc(r.group) + '</span>' : '<span class="st wait">' + esc(r.status) + ' / ' + esc(r.pay) + '</span>'}</td><td>${r.status === 'Pending' ? `<button class="btn gold sm" data-ap="${r.row}">Paid &amp; approve</button> <button class="btn line sm" data-rj="${r.row}">Reject</button>` : ''}</td></tr>`).join('')}</table></div>` : '<span class="meta">No registrations yet.</span>';
+    $('#regs').innerHTML = o.regs.length ? `<div style="overflow:auto"><table class="tb"><tr><th>When</th><th>Type</th><th>Name</th><th>School</th><th>Ref</th><th>Status</th><th></th></tr>${o.regs.map(r => `<tr data-row="${r.row}"><td>${esc(r.when.slice(0, 10))}</td><td>${esc(r.type)}</td><td>${esc(r.name)}<div class="meta">${esc(r.email)}</div></td><td>${esc(r.school)}</td><td>${esc(r.ref || '-')}</td><td>${r.status === 'Approved' ? '<span class="st done">' + esc(r.code) + ', ' + esc(r.group) + '</span>' : '<span class="st wait">' + esc(r.status) + ' / ' + esc(r.pay) + '</span>'}</td><td>${r.status === 'Pending' ? `<button class="btn gold sm" data-ap="${r.row}">Paid &amp; approve</button> <button class="btn line sm" data-rj="${r.row}">Reject</button>` : ''}</td></tr>`).join('')}</table></div>` : '<span class="meta">No registrations yet.</span>';
+    DFN.regs(o);
     $$('[data-ap]', P).forEach(b => b.onclick = () => { b.innerHTML = spin; api('approveRegistration', S.tok, +b.dataset.ap, true).then(r => { toast(r.ok ? 'Approved ' + r.code + ' (' + r.group + ')' + (r.returning ? ', their previous code' : '') + '. Email sent.' : r.message); loadCoach(); }).catch(e => toast(e.message)); });
     $$('[data-rj]', P).forEach(b => b.onclick = () => api('rejectRegistration', S.tok, +b.dataset.rj).then(() => loadCoach()));
   });
@@ -1151,7 +1174,7 @@ ${certPanel(a.certificates && a.certificates.length ? a.certificates : [a.year])
 <div class="panel"><h3>Current cohort notes</h3>${notes}</div>
 <div class="panel"><h3>Your graduating class, Cohort ${esc(a.year)}</h3>${a.classmates.length ? `<ul class="roll">${a.classmates.map(n => `<li>${CAP}<span>${esc(n)}</span></li>`).join('')}</ul>` : '<span class="meta">No classmates listed.</span>'}</div>
 ${window.DFX ? DFX.alumniPanel(a) : ''}${a.reenrol && !a.enrolled ? `<div class="panel"><h3>Enroll again</h3><p style="margin:0 0 12px">You completed the course, so you are welcome to enroll again for Cohort ${esc(a.nextYear)}. You keep this code, and your certificate stays here.</p><button class="btn navy" id="reen">Request to enroll again</button></div>` : ''}</div>`, S.name, 'Graduate');
-    const P = $('#portal'); if (window.DFX) DFX.alumniWire(P); wireCerts(P); const p1 = $('#pay', P); if (p1) p1.onclick = () => payModal(a); const cu = $('#cur', P); if (cu) cu.onclick = () => goPublic('curriculum'); const re = $('#reen', P); if (re) re.onclick = () => goPublic('register', 'continue');
+    const P = $('#portal'); if (window.DFX) DFX.alumniWire(P); wireCerts(P); const p1 = $('#pay', P); if (p1) p1.onclick = () => payModal(a); const cu = $('#cur', P); if (cu) cu.onclick = () => goPublic('curriculum'); const re = $('#reen', P); if (re) re.onclick = () => goPublic('register', 'continue'); DFN.simple();
   });
 }
 function loadFormer() {
@@ -1166,7 +1189,7 @@ function loadFormer() {
 function coachPanels(c) {
   if (!c) return '';
   const adm = c.role === 'admin';
-  let h = c.role === 'assistant' ? DFX.backBar() : `<div class="panel"><h3>My mentees <span class="st up" style="margin-left:8px">${c.mentees.length}</span></h3>${c.mentees.length ? `<div style="overflow:auto"><table class="tb"><tr><th>Code</th><th>Name</th><th>Group</th><th>Attendance</th><th>Tests</th><th>Rank</th><th>Messages</th></tr>${c.mentees.map(m => `<tr><td>${esc(m.code)}</td><td>${esc(m.name)}</td><td>${esc(m.group)}</td><td>${m.attPct === null ? '-' : m.attPct + '%'}</td><td>${m.tests}</td><td>${m.rank || '-'}</td><td>${m.msgs}</td></tr>`).join('')}</table></div>` : '<span class="meta">No mentees assigned yet.</span>'}</div>
+  let h = c.role === 'assistant' ? DFX.backBar() : `<div class="panel"><h3>My mentees <span class="st up" style="margin-left:8px">${c.mentees.length}</span></h3>${c.mentees.length ? `<div style="overflow:auto"><table class="tb"><tr><th>Code</th><th>Name</th><th>Group</th><th>Attendance</th><th>Tests</th><th>Rank</th><th>Messages</th></tr>${c.mentees.map(m => `<tr data-code="${esc(m.code)}"><td>${esc(m.code)}</td><td><button class="nm">${esc(m.name)}</button></td><td>${esc(m.group)}</td><td>${m.attPct === null ? '-' : m.attPct + '%'}</td><td>${m.tests}</td><td>${m.rank || '-'}</td><td>${m.msgs}</td></tr>`).join('')}</table></div>` : '<span class="meta">No mentees assigned yet.</span>'}</div>
 <div class="panel"><h3>Messages from my mentees</h3>${c.inbox.length ? c.inbox.map(m => `<div style="border-bottom:1px solid var(--line);padding:10px 0"><b>${esc(m.name)}</b> <span class="meta">${esc(m.code)}, ${esc(m.when)}</span><div style="font-weight:600;color:var(--navy)">${esc(m.subject)}</div><div style="font-size:14.5px;white-space:pre-wrap">${esc(m.text)}</div></div>`).join('') : '<span class="meta">No messages yet. Replies go to the mentee by email.</span>'}</div>`;
   h += DFX.sparPanel(c) + DFX.mySign(c);
   h += `<div class="panel"><h3>${adm ? 'All feedback' : 'Feedback about me'}</h3>${c.feedback && c.feedback.length ? c.feedback.map(f => `<div style="border-bottom:1px solid var(--line);padding:10px 0"><span class="st up">${esc(f.type)}${f.session ? ' ' + esc(f.session) : ''}</span> ${f.rating ? '<b>' + esc(f.rating) + '/5</b>' : ''} <span class="meta">${esc(f.role)}${adm ? ' ' + esc(f.name) + ' about ' + esc(f.foster) + ' / coach ' + esc(f.coach) : ''}, ${esc(f.when.slice(0, 10))}</span><div style="font-size:14.5px;margin-top:4px">${esc(f.text)}</div></div>`).join('') : '<span class="meta">No feedback yet. The form opens on the date set in Settings.</span>'}</div>`;
@@ -1174,7 +1197,7 @@ function coachPanels(c) {
     h += DFX.adminPanels(c);
     h += `<div class="panel"><h3>Tournament claims awaiting verification</h3>${c.claims && c.claims.length ? `<div style="overflow:auto"><table class="tb"><tr><th>Foster</th><th>Tournament</th><th>Role / team</th><th>Name on tab</th><th>Status</th><th></th></tr>${c.claims.map(x => `<tr><td>${esc(x.name)}<div class="meta">${esc(x.code)}</div></td><td>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.tour)}</a>` : esc(x.tour)}</td><td>${esc(x.role)}${x.team ? ', ' + esc(x.team) : ''}</td><td>${esc(x.tabName)}<div class="meta">${esc(x.note)}</div></td><td><span class="st ${x.status === 'Yes' ? 'done' : x.status === 'No' ? 'blk' : 'wait'}">${esc(x.status || 'Pending')}</span></td><td>${x.status === 'Pending' ? `<button class="btn gold sm" data-vc="${x.row}">Verify</button> <button class="btn line sm" data-vr="${x.row}">Reject</button>` : ''}</td></tr>`).join('')}</table></div>` : '<span class="meta">No tournaments added by Fosters yet.</span>'}</div>
 <div class="panel"><h3>Alumni notes-access payments</h3>${c.access && c.access.length ? `<table class="tb"><tr><th>Alumni</th><th>Transaction ID</th><th>Status</th><th></th></tr>${c.access.map(x => `<tr><td>${esc(x.name)}<div class="meta">${esc(x.code)}</div></td><td>${esc(x.ref)}</td><td><span class="st ${x.status === 'Approved' ? 'done' : x.status === 'Rejected' ? 'blk' : 'wait'}">${esc(x.status)}${x.expires ? ' to ' + esc(x.expires) : ''}</span></td><td>${x.status === 'Pending' ? `<button class="btn gold sm" data-na="${x.row}">Approve</button> <button class="btn line sm" data-nr="${x.row}">Reject</button>` : ''}</td></tr>`).join('')}</table>` : '<span class="meta">No requests yet.</span>'}</div>
-<div class="panel"><h3>All Fosters (every cohort)</h3><div style="overflow:auto;max-height:420px"><table class="tb"><tr><th>Code</th><th>Name</th><th>Cohort</th><th>Status</th><th>Group</th><th>Mentor</th><th></th></tr>${c.fosters.slice(0, 220).map(f => `<tr><td>${esc(f.code)}</td><td>${esc(f.name)}</td><td>${esc(f.year)}</td><td><span class="st ${f.status === 'Active' ? 'done' : f.status === 'Graduated' ? 'up' : 'blk'}">${esc(f.status)}</span></td><td>${esc(f.group)}</td><td>${esc(f.mentor)}</td><td>${f.status === 'Active' ? `<button class="btn line sm" data-op="${esc(f.code)}">Open portal</button>` : ''}</td></tr>`).join('')}</table></div></div>
+<div class="panel"><h3>All Fosters (every cohort)</h3><div class="sbox"><table class="tb"><tr><th>Code</th><th>Name</th><th>Cohort</th><th>Status</th><th>Group</th><th>Mentor</th><th></th></tr>${c.fosters.map(f => `<tr data-code="${esc(f.code)}"><td>${esc(f.code)}</td><td><button class="nm">${esc(f.name)}</button></td><td>${esc(f.year)}</td><td><span class="st ${f.status === 'Active' ? 'done' : f.status === 'Graduated' ? 'up' : 'blk'}">${esc(f.status)}</span></td><td>${esc(f.group)}</td><td>${esc(f.mentor)}</td><td>${f.status === 'Active' ? `<button class="btn line sm" data-op="${esc(f.code)}">Open portal</button>` : ''}</td></tr>`).join('')}</table></div></div>
 <div class="panel"><h3>Overall speaker ranking (all groups)</h3><div style="overflow:auto"><table class="tb"><tr><th>#</th><th>Foster</th><th>Group</th><th>Mentor</th><th>Score</th><th>Tests</th><th>Attend.</th><th>Tourn.</th><th>Spar</th><th>Tab</th></tr>${c.ranking.map(r => `<tr><td>${r.rank}</td><td>${esc(r.name)}</td><td>${esc(r.group)}</td><td>${esc(r.mentor)}</td><td><b>${r.comp}</b></td>${['tests', 'att', 'tour', 'spar', 'tab'].map(k => `<td>${r.parts[k] === null ? '-' : r.parts[k]}</td>`).join('')}</tr>`).join('')}</table></div><p class="meta" style="margin:10px 0 0">Run <b>Debate Foster > Tournaments, spars and selection</b> in the Sheet to rank, select regional teams and suggest the national squad.</p></div>
 <div class="panel"><h3>Mentor load</h3><div class="pgrid">${Object.keys(c.mentorLoad).map(k => `<div class="tile"><b>${c.mentorLoad[k]}</b><span>${esc(k)}</span></div>`).join('')}</div></div>
 <div class="panel"><h3>Tournaments</h3>${c.tournaments.length ? `<table class="tb"><tr><th>Name</th><th>Status</th><th>Sign-ups</th><th>Tab copy</th></tr>${c.tournaments.map(t => `<tr><td>${esc(t.name)}</td><td>${sChip(t.status)}</td><td>${t.signups}</td><td>${t.exported ? `<a href="${esc(t.exported)}" target="_blank" rel="noopener">Open</a>` : '-'}</td></tr>`).join('')}</table>` : '<span class="meta">Nothing imported yet. Set CalendarSource in Settings, then run Debate Foster > Tournaments > Import.</span>'}</div>`;
@@ -1188,8 +1211,139 @@ function wireCoachExtras(c) {
   $$('[data-vr]', P).forEach(b => b.onclick = () => api('verifyClaim', S.tok, +b.dataset.vr, false).then(() => loadCoach()));
   $$('[data-na]', P).forEach(b => b.onclick = () => { b.innerHTML = spin; api('approveNotesAccess', S.tok, +b.dataset.na, true).then(r => { toast(r.message); loadCoach(); }).catch(e => toast(e.message)); });
   $$('[data-nr]', P).forEach(b => b.onclick = () => api('approveNotesAccess', S.tok, +b.dataset.nr, false).then(() => loadCoach()));
-  $$('[data-op]', P).forEach(b => b.onclick = () => { portalFrame('<div style="padding:90px;text-align:center" class="dk">' + spin + '</div>', S.name, 'Admin view'); loadFoster(b.dataset.op).catch(e => { toast(e.message); loadCoach(); }); });
+  $$('[data-op]', P).forEach(b => b.onclick = () => DFN.openAs(b.dataset.op));
 }
+
+/* ============================================================ FIND AND JUMP: section buttons, search and filters inside every portal */
+const DFN = (function () {
+  const F = {}; let people = null, forTok = null, regs = [], spy = null, D0 = null, CX = null, secs = [];
+  const norm = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const hit = (hay, q) => { const h = ' ' + norm(hay); return norm(q).split(' ').every(w => h.indexOf(w) >= 0); };
+  const G = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>';
+  /* panel heading -> button name, in the order the buttons appear */
+  const FO = [['Class check-in', 'Check-in'], ['My sessions', 'Sessions'], ['My attendance', 'Attendance'], ['Tournaments I have', 'Results'], ['Tournaments', 'Tournaments'], ['Monthly group', 'Spars'], ['Your Coach Mentor', 'Mentor'], ['My progress', 'Progress'], ['My ranking', 'Ranking'], ['My group', 'Group'], ['My certificate', 'Certificate'], ['Feedback', 'Feedback']];
+  const ST = [['All Fosters', 'Fosters'], ['Registrations', 'Registrations'], ['All sessions', 'Sessions'], ['My sessions', 'Sessions'], ['My mentees', 'Mentees'], ['Fosters in this', 'Fosters'], ['Messages from', 'Messages'], ['Group spars', 'Spars'], ['Tournament claims', 'Claims'], ['Assistant coach app', 'Assistants'], ['Alumni notes', 'Payments'], ['Certificates by', 'Certificates'], ['Overall speaker', 'Ranking'], ['Tournaments', 'Tournaments'], ['Mentor load', 'Mentors'], ['All feedback', 'Feedback'], ['Feedback about', 'Feedback'], ['My signature', 'Signature']];
+  const AL = [['My certificate', 'Certificate'], ['Current cohort notes', 'Notes'], ['Your graduating', 'Classmates'], ['Become an', 'Assistant Coach'], ['Assistant Coach', 'Assistant Coach'], ['Enroll again', 'Enroll again']];
+  const heading = p => { const h = $('h3', p); return h ? h.textContent.trim() : ''; };
+  const panel = name => { const s = secs.find(x => x.name === name); return s && s.el; };
+  const top = () => { const a = $('#portal .ptop'), b = $('#portal .pnav'); return (a ? a.offsetHeight : 0) + (b ? b.offsetHeight : 0) + 14; };
+  const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ride = 0;
+  function show(el, quick) { // aims again on every frame, because panels above may still be loading
+    if (!el) return; const P = $('#portal'), me = ++ride, from = P.scrollTop, t0 = performance.now(), len = quick || calm() ? 0 : 420, stop = () => { if (ride === me) ride++; off(); }, off = () => ['wheel', 'touchstart', 'pointerdown'].forEach(n => P.removeEventListener(n, stop));
+    ['wheel', 'touchstart', 'pointerdown'].forEach(n => P.addEventListener(n, stop, { passive: true }));
+    (function step(t) {
+      if (ride !== me || !el.isConnected) return off(); const k = len ? Math.max(0, Math.min(1, (t - t0) / len)) : 1, e = 1 - Math.pow(1 - k, 3), y = Math.max(0, el.getBoundingClientRect().top + P.scrollTop - top()), to = from + (y - from) * e;
+      if (Math.abs(P.scrollTop - to) > 1) P.scrollTop = to; if (t - t0 < len + 1600) requestAnimationFrame(step); else off();
+    })(t0);
+    glow(el);
+  }
+  function glow(el) { el.classList.remove('found'); void el.offsetWidth; el.classList.add('found'); setTimeout(() => el.classList.remove('found'), 2600); }
+  /* ---- the bar */
+  function bar(map, search) {
+    const P = $('#portal'), body = $('.pbody', P); if (!body) return; const all = $$('.pbody > .panel', P).filter(p => !p.hidden), used = []; secs = [];
+    map.forEach(m => { const el = all.find(p => used.indexOf(p) < 0 && heading(p).indexOf(m[0]) === 0); if (el) { used.push(el); secs.push({ name: m[1], el: el }); } });
+    if (secs.length < 2) return;
+    const nav = document.createElement('nav'); nav.className = 'pnav' + (search ? ' has' : ''); nav.setAttribute('aria-label', 'Sections of this page');
+    nav.innerHTML = (search ? `<div class="pfind"><label class="vh" for="pq">Search</label>${G}<input id="pq" type="search" autocomplete="off" placeholder="${search}" role="combobox" aria-expanded="false" aria-controls="pres"><div id="pres" role="listbox" hidden></div></div>` : '') + `<button class="parr" data-d="-1" aria-label="Earlier sections" hidden>&lsaquo;</button><div class="pchips">${secs.map((s, i) => `<button data-sec="${i}">${esc(s.name)}<em hidden></em></button>`).join('')}</div><button class="parr" data-d="1" aria-label="More sections" hidden>&rsaquo;</button>`;
+    body.insertBefore(nav, body.firstChild);
+    const place = () => { nav.style.top = $('.ptop', P).offsetHeight + 'px'; arrows(); }, chips = $('.pchips', nav);
+    const arrows = () => { const o = chips.scrollWidth - chips.clientWidth; $$('.parr', nav).forEach(b => { b.hidden = o < 6 || (b.dataset.d < 0 ? chips.scrollLeft < 6 : chips.scrollLeft > o - 6); }); };
+    chips.addEventListener('scroll', arrows, { passive: true }); $$('.parr', nav).forEach(b => b.onclick = () => chips.scrollBy({ left: b.dataset.d * chips.clientWidth * .7, behavior: calm() ? 'auto' : 'smooth' }));
+    let hold = 0;
+    const mark = i => $$('[data-sec]', nav).forEach(b => { const on = +b.dataset.sec === i; if (on && !b.classList.contains('on')) { const l = b.offsetLeft - chips.offsetLeft; if (l < chips.scrollLeft || l + b.offsetWidth > chips.scrollLeft + chips.clientWidth) chips.scrollTo({ left: l - 40, behavior: 'auto' }); } b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    $$('[data-sec]', nav).forEach(b => b.onclick = () => { hold = Date.now() + 700; mark(+b.dataset.sec); show(secs[+b.dataset.sec].el); });
+    if (spy) { P.removeEventListener('scroll', spy); window.removeEventListener('resize', place); }
+    spy = () => { if (!nav.isConnected) return; nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= $('.ptop', P).offsetHeight + 1 && P.scrollTop > 40); if (Date.now() < hold) return; const line = top() + 30; let at = -1, best = -1e9; secs.forEach((s, i) => { const y = s.el.getBoundingClientRect().top; if (y <= line && y > best) { best = y; at = i; } }); mark(at); };
+    P.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', place); place(); setTimeout(place, 400);
+    if (search) wireSearch();
+    if (S.back) { const t = panel(S.back); S.back = ''; if (t) show(t, true); }
+  }
+  const badge = (name, n) => { const i = secs.findIndex(s => s.name === name), e = $('#portal [data-sec="' + i + '"] em'); if (e) { e.hidden = !n; e.textContent = n; e.title = n + ' waiting'; } };
+  /* ---- a filter above any long list. rows: () => elements, sel: [{ name, opts, test(el, value) }] */
+  function filter(box, key, rows, ph, sel) {
+    if (!box) return; const list = rows(); if (list.length < 6) return; sel = sel || []; const st = F[key] = F[key] || { q: '', v: {} };
+    const b = document.createElement('div'); b.className = 'flt'; b.innerHTML = `<div class="pfind">${G}<input type="search" autocomplete="off" aria-label="${ph}" placeholder="${ph}" value="${esc(st.q)}"></div>${sel.map((s, i) => `<select data-i="${i}" aria-label="${s.name}"><option value="">${s.name}</option>${s.opts.map(o => `<option ${st.v[i] === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`).join('')}<span class="meta" aria-live="polite"></span>`;
+    const none = document.createElement('div'); none.className = 'msg info'; none.hidden = true; none.innerHTML = 'Nothing matches. <button class="link">Clear the search</button>';
+    const first = list[0].closest('table') ? (list[0].closest('table').parentElement === box ? list[0].closest('table') : list[0].closest('table').parentElement) : list[0]; first.parentElement.insertBefore(b, first); b.after(none);
+    const text = list.map(e => e.textContent), inp = $('input', b), run = () => {
+      st.q = inp.value; let n = 0; const on = !!st.q.trim() || Object.keys(st.v).some(k => st.v[k]);
+      list.forEach((e, i) => { const ok = hit(text[i], st.q) && sel.every((s, j) => !st.v[j] || s.test(e, st.v[j], i)); e.classList.toggle('fh', !ok); if (ok) n++; });
+      $('.meta', b).textContent = on ? n + ' of ' + list.length : list.length + ' in all'; none.hidden = n > 0;
+    };
+    inp.oninput = run; $$('select', b).forEach(x => x.onchange = () => { st.v[x.dataset.i] = x.value; run(); });
+    $('button', none).onclick = () => { inp.value = ''; st.v = {}; $$('select', b).forEach(x => { x.value = ''; }); run(); inp.focus(); }; run();
+    return { clear: () => { inp.value = ''; st.v = {}; $$('select', b).forEach(x => { x.value = ''; }); run(); } };
+  }
+  const flt = {}; const uniq = a => Array.from(new Set(a.filter(x => x !== '' && x != null).map(String)));
+  const sessState = e => /Upcoming|Pending/.test(e.textContent) ? 'Upcoming' : /Holiday/.test(e.textContent) ? 'Holiday' : /Today/.test($$('.st', e).map(x => x.textContent).join()) ? 'Today' : 'Done';
+  function sessions(d) { const p = panel('Sessions'); flt.sess = filter(p, 'sess' + S.role + (S.asstMode ? 'a' : ''), () => $$('.srow', p), d.role === 'admin' ? 'Session or coach' : 'Session title', [{ name: 'Any time', opts: ['Today', 'Upcoming', 'Done'], test: (e, v) => sessState(e) === v }]); }
+  /* ---- everyone a coach or admin may look up: only what their page already receives */
+  function roster() {
+    if (forTok !== S.tok) { people = null; forTok = S.tok; } if (people) return Promise.resolve(people); const n = D0.sessions.length ? D0.sessions[0].no : 1;
+    return api('sessionRoster', S.tok, n).then(r => (people = r.map(x => ({ code: x.code, name: x.name, group: x.group, photo: x.photo })).sort((a, b) => a.name.localeCompare(b.name))));
+  }
+  function book() {
+    if (CX && CX.fosters) { const by = {}; CX.fosters.forEach(f => { const o = by[f.code] = by[f.code] || { code: f.code, name: f.name, rows: [] }; o.rows.push(f); }); return Object.keys(by).map(k => { const o = by[k], c = o.rows[0]; o.group = c.group; o.mentor = c.mentor; o.status = c.status; o.year = c.year; o.active = o.rows.some(r => r.status === 'Active'); return o; }); }
+    const m = (CX && CX.mentees) || [], l = people || m; return l.map(x => Object.assign({ active: true, mentee: m.find(y => y.code === x.code) }, x));
+  }
+  const face = x => `<span class="av">${x.photo ? `<img src="${x.photo}" alt="">` : esc(initials(x.name))}</span>`;
+  function person(code) {
+    const x = book().find(p => p.code === code); if (!x) return; const pic = (people || []).find(p => p.code === code); if (pic) x.photo = pic.photo; const adm = CX && CX.role === 'admin', m = ((CX && CX.mentees) || []).find(y => y.code === code), r = ((CX && CX.ranking) || []).find(y => y.code === code || y.name === x.name), g = regs.find(y => y.code === code), cl = ((CX && CX.claims) || []).filter(y => y.code === code), msgs = ((CX && CX.inbox) || []).filter(y => y.code === code), sp = ((CX && CX.spars) || []).filter(s => (s.membersA || []).concat(s.membersB || []).some(y => y.code === code));
+    const tile = (v, t) => `<div class="tile"><b>${esc(v)}</b><span>${t}</span></div>`, tiles = m ? tile(m.attPct === null ? '-' : m.attPct + '%', 'Attendance') + tile(m.tests, 'Tests taken') + tile(m.rank || '-', 'Rank') : r ? tile(r.parts.att === null ? '-' : r.parts.att + '%', 'Attendance') + tile(r.parts.tests === null ? '-' : r.parts.tests + '%', 'Tests') + tile(r.rank, 'Rank') : '';
+    const line = (a, b) => b ? `<div class="kv"><span>${a}</span><b>${b}</b></div>` : '';
+    const d = openModal(`<div class="hd pcard">${face(x)}<div><h3>${esc(x.name)}</h3><span class="st up">${esc(x.code)}</span>${x.status ? ` <span class="st ${x.active ? 'done' : 'wait'}">${esc(x.active ? 'Active' : x.status)}</span>` : ''}${m ? ' <span class="st done">My mentee</span>' : ''}</div></div><div class="bd">${tiles ? `<div class="pgrid" style="margin-bottom:14px;grid-template-columns:repeat(3,1fr)">${tiles}</div>` : ''}${line('Group', esc(x.group))}${line('Coach Mentor', esc(x.mentor))}${g ? line('School', esc(g.school)) + line('Email', `<a href="mailto:${esc(g.email)}">${esc(g.email)}</a>`) : ''}${adm && x.rows ? x.rows.map(q => line('Cohort ' + esc(q.year), esc(q.status))).join('') : ''}${cl.length ? line('Tournaments added', cl.map(q => esc(q.tour) + ' (' + esc(q.status === 'Yes' ? 'verified' : q.status === 'No' ? 'rejected' : 'waiting') + ')').join('<br>')) : ''}${sp.length ? line('Spars on this page', sp.map(q => esc(q.a) + ' v ' + esc(q.b) + ', ' + esc(fmtD(q.date))).join('<br>')) : ''}${msgs.length ? line('Last message', esc(msgs[0].subject)) : ''}<div class="cta" style="margin-top:18px">${adm && x.active ? '<button class="btn navy" id="pop">Open portal</button>' : ''}<button class="btn line" id="plist">${m && !adm ? 'Show in my mentees' : 'Show in the list'}</button>${msgs.length ? '<button class="btn line" id="pmsg">Go to messages</button>' : ''}</div></div>`);
+    const o = $('#pop', d); if (o) o.onclick = () => { closeModal(); openAs(code); };
+    $('#plist', d).onclick = () => { closeModal(); const w = m && !adm ? 'Mentees' : 'Fosters', p = panel(w); if (flt[w]) flt[w].clear(); const el = p && $$('[data-code]', p).find(e => e.dataset.code === code); if (el) { const sc = el.closest('.sbox'); if (sc) sc.scrollTop = Math.max(0, el.offsetTop - 90); } show(sc0(el) || p); if (el) glow(el); };
+    const g2 = $('#pmsg', d); if (g2) g2.onclick = () => { closeModal(); show(panel('Messages')); };
+  }
+  const sc0 = el => el && (el.closest('.sbox') ? el.closest('.panel') : el);
+  function openAs(code) { S.back = 'Fosters'; portalFrame('<div style="padding:90px;text-align:center" class="dk">' + spin + '</div>', S.name, 'Admin view'); $('#portal').scrollTop = 0; loadFoster(code).catch(e => { toast(e.message); S.viewAs = ''; loadCoach(); }); }
+  /* ---- the search box */
+  function wireSearch() {
+    const q = $('#pq'), box = $('#pres'); let at = -1, acts = [];
+    const close = () => { box.hidden = true; q.setAttribute('aria-expanded', 'false'); at = -1; };
+    const row = (html, fn) => { acts.push(fn); return `<button role="option" id="pr${acts.length - 1}" data-a="${acts.length - 1}">${html}</button>`; };
+    const block = (t, list, max, draw) => list.length ? `<div class="pgr">${t}</div>` + list.slice(0, max).map(draw).join('') + (list.length > max ? `<div class="pmore">${list.length - max} more. Keep typing to narrow it.</div>` : '') : '';
+    const run = () => {
+      const v = q.value.trim(); if (!v) return close(); acts = []; at = -1; const n = norm(v), first = (a, b) => (norm(b.name).indexOf(n) === 0 ? 1 : 0) - (norm(a.name).indexOf(n) === 0 ? 1 : 0) || (b.active ? 1 : 0) - (a.active ? 1 : 0);
+      const ppl = book().filter(x => hit([x.name, x.code, x.group, x.mentor].join(' '), v)).sort(first), se = D0.sessions.filter(s => hit(['session', s.no, s.title, s.trainer, s.assistants, s.module].join(' '), v)), sp = ((CX && CX.spars) || []).map((r, i) => ({ r: r, i: i })).filter(o => hit([o.r.a, o.r.b, o.r.chair, 'round', o.r.no, 'spar'].concat(o.r.panel || []).join(' '), v)), rg = regs.filter(r => hit([r.name, r.email, r.school, r.ref, r.code].join(' '), v)), se2 = secs.filter(s => norm(s.name).indexOf(n) === 0);
+      const w8 = CX && !CX.fosters && !people;
+      const html = block('Sections', se2, 3, s => row(`<span class="gl">${ic('door')}</span><span><b>${esc(s.name)}</b></span>`, () => show(s.el))) + block('Fosters', ppl, 8, x => row(`${face(x)}<span><b>${esc(x.name)}</b><small>${esc([x.code, x.group, x.status && !x.active ? x.status + ' ' + x.year : ''].filter(Boolean).join(', '))}</small></span>`, () => person(x.code))) + block('Registrations', rg, 4, r => row(`<span class="gl">${ic('pen')}</span><span><b>${esc(r.name)}</b><small>${esc([r.status, r.school].filter(Boolean).join(', '))}</small></span>`, () => { if (flt.regs) flt.regs.clear(); const e = $$('#regs tr[data-row]').find(t => t.dataset.row === String(r.row)); show(e || panel('Registrations')); })) + block('Sessions', se, 5, s => row(`<span class="gl">${ic('book')}</span><span><b>${esc(s.title)}</b><small>${s.onboarding ? 'Onboarding' : 'Session ' + s.no}, ${esc(fmtD(s.date))}${s.trainer ? ', ' + esc(s.trainer) : ''}</small></span>`, () => { if (flt.sess) flt.sess.clear(); const b = $('#portal [data-r="' + s.no + '"]'); show(b ? b.closest('.srow') : panel('Sessions')); })) + block('Spars', sp, 4, o => row(`<span class="gl">${ic('spar')}</span><span><b>${esc(o.r.a)} v ${esc(o.r.b)}</b><small>Round ${esc(o.r.no)}, ${esc(fmtD(o.r.date))}</small></span>`, () => { if (flt.spar) flt.spar.clear(); show($('#portal [data-spc="' + o.i + '"]')); }));
+      box.innerHTML = (html || `<div class="pmore">Nothing found for "${esc(v)}". Try a first name, a code or a group.</div>`) + (w8 ? `<div class="pmore dk">${spin} Loading the Foster list</div>` : ''); box.hidden = false; q.setAttribute('aria-expanded', 'true'); box.scrollTop = 0;
+      $$('[data-a]', box).forEach(b => b.onclick = () => { close(); q.blur(); acts[+b.dataset.a](); });
+    };
+    const move = k => { const o = $$('[data-a]', box); if (!o.length) return; at = (at + k + o.length) % o.length; o.forEach((b, i) => { b.classList.toggle('on', i === at); b.setAttribute('aria-selected', i === at); }); o[at].scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', o[at].id); };
+    q.oninput = run; q.onfocus = () => { if (CX && !CX.fosters && !people) roster().then(() => { if (document.activeElement === q) run(); }).catch(() => {}); if (q.value) run(); };
+    q.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); } else if (e.key === 'Enter') { e.preventDefault(); const o = $$('[data-a]', box); if (o.length) o[Math.max(0, at)].click(); } else if (e.key === 'Escape') { if (box.hidden) q.value = ''; close(); } };
+    const away = e => { if (!q.isConnected) return document.removeEventListener('pointerdown', away); if (!e.target.closest('.pnav .pfind')) close(); }; document.addEventListener('pointerdown', away);
+  }
+  document.addEventListener('keydown', e => { const q = $('#pq'); if (e.key === '/' && q && !$('#portal').hidden && $('#modal').hidden && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); q.focus(); } });
+  /* ---- each portal */
+  function peopleRows(p, kind) { $$('tr[data-code]', p).forEach(t => { const b = $('.nm', t); if (b) b.onclick = () => person(t.dataset.code); }); }
+  return {
+    foster: d => { D0 = d; CX = null; bar(FO); sessions(d); },
+    simple: () => { bar(AL); },
+    staff: (d, c) => {
+      D0 = d; CX = c; if (forTok !== S.tok) { people = null; forTok = S.tok; regs = []; } const adm = d.role === 'admin', P = $('#portal');
+      if (c && !adm) { // coaches and assistants: browse the cohort they can already see on every roster
+        const after = $$('.pbody > .panel', P).find(p => /^(My mentees|My sessions)/.test(heading(p)) && (d.role === 'assistant' || /^My mentees/.test(heading(p)))), n = document.createElement('div'); n.className = 'panel'; n.innerHTML = '<h3>Fosters in this cohort</h3><div class="dk" id="fbk0">' + spin + '</div>'; if (after) after.after(n);
+        near(n, () => roster().then(l => { const b = $('#fbk0', n); if (!b) return; b.className = 'sbox'; b.innerHTML = `<table class="tb"><tr><th>Name</th><th>Code</th><th>Group</th></tr>${l.map(x => `<tr data-code="${esc(x.code)}"><td><button class="nm">${face(x)}${esc(x.name)}</button></td><td>${esc(x.code)}</td><td>${esc(x.group)}</td></tr>`).join('')}</table>`; flt.Fosters = filter(n, 'cohort', () => $$('tr[data-code]', n), 'Name, code or group', [{ name: 'All groups', opts: uniq(l.map(x => x.group)).sort(), test: (e, v, i) => l[i].group === v }]); peopleRows(n); }).catch(e => { const b = $('#fbk0', n); if (b) b.innerHTML = '<span class="meta">' + esc(e.message) + '</span>'; }));
+      }
+      bar(ST, adm ? 'Find a Foster, session, registration' : 'Find a Foster, session or spar'); sessions(d); if (!c) return;
+      const m = panel('Mentees'); if (m) { flt.Mentees = filter(m, 'ment', () => $$('tr[data-code]', m), 'Name, code or group'); peopleRows(m); }
+      const s = panel('Spars'); if (s) flt.spar = filter(s, 'spar', () => $$('[data-spc]', s), 'Group, speaker or judge', [{ name: 'All rounds', opts: uniq(c.spars.map(r => r.no)), test: (e, v) => String(c.spars[+e.dataset.spc].no) === v }]);
+      if (adm && c.fosters) {
+        const f = panel('Fosters'), l = c.fosters; flt.Fosters = filter(f, 'fost', () => $$('tr[data-code]', f), 'Name, code, group or mentor', [{ name: 'All cohorts', opts: uniq(l.map(x => x.year)).sort().reverse(), test: (e, v, i) => String(l[i].year) === v }, { name: 'Any status', opts: uniq(l.map(x => x.status)), test: (e, v, i) => l[i].status === v }, { name: 'All groups', opts: uniq(l.map(x => x.group)).sort(), test: (e, v, i) => l[i].group === v }]); peopleRows(f);
+        const r = panel('Ranking'); if (r) filter(r, 'rank', () => $$('table tr', r).slice(1), 'Name, group or mentor');
+        badge('Claims', (c.claims || []).filter(x => x.status === 'Pending').length); badge('Assistants', (c.assistants || []).filter(x => x.status === 'Pending').length); badge('Payments', (c.access || []).filter(x => x.status === 'Pending').length);
+      }
+    },
+    regs: o => { regs = o.regs; const p = panel('Registrations'); if (!p) return; flt.regs = filter(p, 'regs', () => $$('#regs tr[data-row]'), 'Name, email, school or payment ref', [{ name: 'Any status', opts: uniq(o.regs.map(r => r.status)), test: (e, v, i) => o.regs[i].status === v }]); badge('Registrations', o.regs.filter(r => r.status === 'Pending').length); },
+    roster: (dl, rs) => { delete F.rost; filter($('.bd', dl), 'rost', () => $$('table tr', dl).slice(1), 'Name, code or group', [{ name: 'Present and absent', opts: ['Present', 'Absent'], test: (e, v, i) => rs[i].present === (v === 'Present') }]); },
+    out: () => { people = null; regs = []; Object.keys(F).forEach(k => delete F[k]); S.back = ''; }, openAs: openAs
+  };
+})();
 
 window.DF = { ic: ic, pictureOf: pictureOf, $: $, $$: $$, S: S, api: api, esc: esc, toast: toast, spin: spin, openModal: openModal, closeModal: closeModal, fmtD: fmtD, loadCoach: loadCoach, loadAlumni: loadAlumni, openPortal: openPortal };
 init();
