@@ -276,6 +276,14 @@ body:not(.print-cert)::before{content:"Notes and tests cannot be printed.";displ
 @media(max-width:760px){#portal .panel>table.tb{display:block;overflow-x:auto}}
 .sbox table.tb{border-collapse:separate;border-spacing:0}
 @media(max-width:760px){.nm:has(.av){display:flex;align-items:center;line-height:1.25;text-decoration:none}.nm .av{flex:none}}
+
+.ltr{position:relative;width:595.5pt;height:842pt;overflow:hidden;background:#FCF4F2;color:#221818;font-family:'DF Letter',Calibri,Carlito,sans-serif;transform-origin:0 0;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ltr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ltr .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ltr .band{position:absolute;left:61.5pt;top:149.5pt;width:472.5pt;height:55.5pt;box-sizing:border-box;padding:0 6.5pt;background:#0B2545;display:flex;justify-content:space-between;align-items:center;font-family:'DF Head',Montserrat,sans-serif}.ltr .band b{display:block;color:#fff;font-size:15pt;font-weight:700;line-height:18pt}.ltr .band span{display:block;color:#FFD600;font-size:8.5pt;font-weight:700;line-height:13pt}.ltr .band img{width:44.3pt;height:44.3pt;image-rendering:pixelated}
+.ltr .tx{position:absolute;left:61.5pt;top:218.7pt;width:472.5pt;font-size:10.5pt;line-height:1.284}.ltr .tx p{margin:0 0 5.4pt;font-size:inherit;color:inherit}.ltr .tx p.l{margin:0;line-height:1.372}.ltr .tx p.sg{margin-top:12.5pt;font-size:1.048em}.ltr .tx p.sm{font-size:.857em;color:#6B5E5B;margin:4pt 0 0}.ltr b{font-weight:700}.ltr .v{color:#800000}.ltr .k{color:#0B2545}
+.ltr .four{display:grid;grid-template-columns:repeat(4,1fr);height:42.75pt;margin:4.9pt 0 15.4pt}.ltr .four>div{padding:5.6pt 6.5pt 0;box-sizing:border-box}.ltr .four b{display:block;font-family:'DF Head',Montserrat,sans-serif;font-size:13pt;line-height:18pt;white-space:nowrap;letter-spacing:-.01em}.ltr .four span{display:block;font-size:9pt;line-height:12pt;white-space:nowrap}.ltr .m{background:#800000;color:#fff}.ltr .n{background:#0B2545;color:#fff}.ltr .m b,.ltr .n b{color:#FFD600}.ltr .y{background:#FFD600;color:#290000}
+.lprev{overflow:hidden;border:1px solid var(--line);border-radius:10px}#printbox{display:none}
+.cjoin{display:flex;gap:16px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:34px;padding:22px 26px;border:1px solid var(--line);border-radius:22px 22px 22px 5px;background:#fff}.cjoin h3{margin:0;color:var(--navy);font-size:21px}.cjoin p{margin:4px 0 0;color:var(--mute)}
+.capp{padding:14px 0;border-bottom:1px solid var(--line)}.capp:last-child{border:0}.capp .top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.capp summary{cursor:pointer;font-weight:700;color:var(--royal);margin-top:8px}.capp p{margin:8px 0 0;max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Debate Foster Fundisa Academy", "alternateName": ["DF Fundisa Academy", "Fundisa Academy"], "url": "https://academy.debatefoster.org/", "logo": "https://academy.debatefoster.org/icon-512.png", "slogan": "Democratizing Debate Access", "email": "info@debatefoster.org", "parentOrganization": {"@type": "Organization", "name": "Debate Foster"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Debate Foster Fundisa Academy", "alternateName": "DF Fundisa Academy", "url": "https://academy.debatefoster.org/"}</script>
@@ -647,6 +655,7 @@ function fill() {
   const T = d.trainers || [], card = t => `<button class="person" data-staff="${T.indexOf(t)}"><span class="av">${t.photo ? `<img src="${esc(t.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : esc(initials(t.name))}</span><span><b>${esc(t.name)}</b><span class="meta">${esc(t.title)}</span></span></button>`;
   const isCoach = t => t.coach || (t.coach === undefined && (t.sessions > 0 || /coach|training/i.test(t.title))), lead = T.filter(t => !isCoach(t)).sort((a, b) => (/executive director/i.test(b.title) ? 1 : 0) - (/executive director/i.test(a.title) ? 1 : 0)), coach = T.filter(isCoach);
   $('#teams').innerHTML = (coach.length ? `<h3 class="h3">Foster Coaches</h3><div class="team">${coach.map(card).join('')}</div>` : '') + (lead.length ? `<h3 class="h3">Leadership</h3><div class="team">${lead.map(card).join('')}</div>` : '');
+  DFE.invite(c);
   /* curriculum */
   $('#curh').textContent = n ? `${cap1(word(mods.length))} modules, ${n} sessions` : 'The curriculum';
   const ob = (d.sessions || []).filter(s => s.onboarding);
@@ -949,7 +958,7 @@ ${certPanel(((S.who || {}).graduated || []).filter(y => !d.viewing && (!d.certif
 <div class="panel"><h3>My sessions</h3>${rows}</div>
 <div class="panel"><h3>My group: ${esc(p.group)}</h3>${mates}<div style="margin-top:12px"><button class="btn navy sm" data-dc>Open Discord</button></div></div></div>`, S.name, d.viewing ? 'Admin view' : 'Foster');
     $('#entermsg').innerHTML = S.enterMsg || '';
-    wireFoster(d); wireExtras(x); DFN.foster(d);
+    wireFoster(d); wireExtras(x); DFE.foster(d); DFN.foster(d);
   });
 }
 function wireFoster(d) {
@@ -1062,7 +1071,7 @@ function loadCoach() {
 <div class="wrap pbody"><div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="av" style="width:74px;height:74px;font-size:26px">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(initials(p.name))}</div><div style="flex:1;min-width:230px"><h3 style="margin:0">${esc(p.name)}</h3><div class="meta">${esc(p.title)}, ${esc(p.email)}${p.phone ? ', ' + esc(p.phone) : ''}</div><p style="margin:8px 0 0;font-size:14.5px">${p.bio ? esc(p.bio) : '<span class="meta">No bio yet. Add one in the Staff tab of the Academy sheet.</span>'}</p></div></div>
 <div class="panel"><h3>${d.role === 'admin' ? 'All sessions' : 'My sessions'}</h3><div class="pgrid" style="margin-bottom:14px"><div class="tile"><b>${st.assigned}</b><span>Assigned</span></div><div class="tile"><b style="color:var(--ok)">${st.completed}</b><span>Completed</span></div><div class="tile"><b style="color:var(--bad)">${st.pending}</b><span>Pending</span></div></div>${d.next ? `<div class="msg info" style="margin-bottom:8px">Next: Session ${d.next.no}, ${esc(d.next.dateLong)}, ${esc(d.next.title)}</div>` : ''}${rows}</div>
 ${coachPanels(cx)}${d.role === 'admin' ? '<div class="panel"><h3>Registrations</h3><div id="regs" class="dk">' + spin + '</div></div>' : ''}</div>`, p.name, d.role === 'admin' ? 'Admin' : d.role === 'assistant' ? 'Assistant Coach' : 'Foster Coach');
-    wireCoach(d); wireCoachExtras(cx); DFN.staff(d, cx);
+    wireCoach(d); wireCoachExtras(cx); if (d.role === 'admin') DFE.admin(); DFN.staff(d, cx);
     if (S.asstMode) { const w = $('#portal .who'); if (w) { w.insertAdjacentHTML('beforeend', ' &nbsp; <a href="#" id="abk2">Graduate page</a>'); $('#abk2').onclick = e => { e.preventDefault(); S.asstMode = false; openPortal(); }; } }
   });
 }
@@ -1221,8 +1230,8 @@ const DFN = (function () {
   const hit = (hay, q) => { const h = ' ' + norm(hay); return norm(q).split(' ').every(w => h.indexOf(w) >= 0); };
   const G = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>';
   /* panel heading -> button name, in the order the buttons appear */
-  const FO = [['Class check-in', 'Check-in'], ['My sessions', 'Sessions'], ['My attendance', 'Attendance'], ['Tournaments I have', 'Results'], ['Tournaments', 'Tournaments'], ['Monthly group', 'Spars'], ['Your Coach Mentor', 'Mentor'], ['My progress', 'Progress'], ['My ranking', 'Ranking'], ['My group', 'Group'], ['My certificate', 'Certificate'], ['Feedback', 'Feedback']];
-  const ST = [['All Fosters', 'Fosters'], ['Registrations', 'Registrations'], ['All sessions', 'Sessions'], ['My sessions', 'Sessions'], ['My mentees', 'Mentees'], ['Fosters in this', 'Fosters'], ['Messages from', 'Messages'], ['Group spars', 'Spars'], ['Tournament claims', 'Claims'], ['Assistant coach app', 'Assistants'], ['Alumni notes', 'Payments'], ['Certificates by', 'Certificates'], ['Overall speaker', 'Ranking'], ['Tournaments', 'Tournaments'], ['Mentor load', 'Mentors'], ['All feedback', 'Feedback'], ['Feedback about', 'Feedback'], ['My signature', 'Signature']];
+  const FO = [['Class check-in', 'Check-in'], ['My sessions', 'Sessions'], ['My attendance', 'Attendance'], ['Tournaments I have', 'Results'], ['Tournaments', 'Tournaments'], ['Monthly group', 'Spars'], ['Your Coach Mentor', 'Mentor'], ['My progress', 'Progress'], ['My ranking', 'Ranking'], ['My group', 'Group'], ['My certificate', 'Certificate'], ['Feedback', 'Feedback'], ['Letter to your', 'School letter']];
+  const ST = [['All Fosters', 'Fosters'], ['Registrations', 'Registrations'], ['All sessions', 'Sessions'], ['My sessions', 'Sessions'], ['My mentees', 'Mentees'], ['Fosters in this', 'Fosters'], ['Messages from', 'Messages'], ['Group spars', 'Spars'], ['Tournament claims', 'Claims'], ['Assistant coach app', 'Assistants'], ['Coach app', 'Applicants'], ['Alumni notes', 'Payments'], ['Certificates by', 'Certificates'], ['Overall speaker', 'Ranking'], ['Tournaments', 'Tournaments'], ['Mentor load', 'Mentors'], ['All feedback', 'Feedback'], ['Feedback about', 'Feedback'], ['My signature', 'Signature']];
   const AL = [['My certificate', 'Certificate'], ['Current cohort notes', 'Notes'], ['Your graduating', 'Classmates'], ['Become an', 'Assistant Coach'], ['Assistant Coach', 'Assistant Coach'], ['Enroll again', 'Enroll again']];
   const heading = p => { const h = $('h3', p); return h ? h.textContent.trim() : ''; };
   const panel = name => { const s = secs.find(x => x.name === name); return s && s.el; };
@@ -1341,8 +1350,85 @@ const DFN = (function () {
     },
     regs: o => { regs = o.regs; const p = panel('Registrations'); if (!p) return; flt.regs = filter(p, 'regs', () => $$('#regs tr[data-row]'), 'Name, email, school or payment ref', [{ name: 'Any status', opts: uniq(o.regs.map(r => r.status)), test: (e, v, i) => o.regs[i].status === v }]); badge('Registrations', o.regs.filter(r => r.status === 'Pending').length); },
     roster: (dl, rs) => { delete F.rost; filter($('.bd', dl), 'rost', () => $$('table tr', dl).slice(1), 'Name, code or group', [{ name: 'Present and absent', opts: ['Present', 'Absent'], test: (e, v, i) => rs[i].present === (v === 'Present') }]); },
-    out: () => { people = null; regs = []; Object.keys(F).forEach(k => delete F[k]); S.back = ''; }, openAs: openAs
+    out: () => { people = null; regs = []; Object.keys(F).forEach(k => delete F[k]); S.back = ''; }, badge: badge, openAs: openAs
   };
+})();
+
+/* ============================================================ SCHOOL LETTER AND COACH APPLICATIONS */
+const DFE = (function () {
+  const day = t => new Date(t).toLocaleDateString('en-GB', { timeZone: 'Africa/Kampala', day: 'numeric', month: 'long', year: 'numeric' });
+  let art = null; // the letterhead is fetched only when a Foster opens the letter
+  function load(r) {
+    art = r.art; if (!window.FontFace || [...document.fonts].some(f => /DF Letter/.test(f.family))) return Promise.resolve();
+    return Promise.all([['f4', '400'], ['f7', '700']].map(x => { const f = new FontFace('DF Letter', 'url("' + art[x[0]] + '")', { weight: x[1] }); document.fonts.add(f); return f.load().catch(() => {}); }).concat(document.fonts.load('800 20px "DF Head"').catch(() => {})));
+  }
+  function letter(r) {
+    const n = `<b class="v">${esc(r.name)}</b>`, s = `<b class="v">${esc(r.school)}</b>`, g = `<b class="v">${esc(r.group)}</b>`, box = (c, a, b) => `<div class="${c}"><b>${a}</b><span>${b}</span></div>`;
+    return `<div class="ltr"><img class="bg" src="${art.bg}" alt=""><div class="band"><div><b>Request letter</b><span>DF Fundisa Academy</span></div><img src="${art.qr}" alt="QR code for academy.debatefoster.org"></div><div class="tx">
+<p class="l"><b>To:</b> Head Teacher, ${s}</p><p class="l"><b>From:</b> Debate Foster</p><p class="l"><b>Date:</b> <b class="v dt">${day(Date.now() + S.off)}</b></p>
+<p style="margin-top:5pt">To whom it may concern,</p><p>Dear Sir or Madam,</p>
+<p>I hope this letter finds you well. I am writing to request permission for the learner highlighted on the academy website, ${n}, a student of ${g} (Academy Class Group) at ${s}, to participate in the Debate Foster Fundisa Academy training program.</p>
+<p>Fundisa is a powerful word at the heart of the educational and knowledge-sharing tradition in Southern Africa. It means “to teach,” and by extension, it signifies the role of a teacher, or an educator.</p>
+<p>Debate Foster is an initiative dedicated to creating access to debate and public speech training for budding speakers in Uganda, with the ultimate goal of growing the Ugandan Oratory Community. The DF Fundisa Academy is one of those initiatives. Our training program is designed to equip select students who expressed an interest with essential skills in critical thinking and research.</p>
+<div class="four">${box('m', '32 Sundays', 'January to late August')}${box('y', '4:00 PM', 'East Africa Time (GMT+3)')}${box('n', 'Google Meet', 'online, with an access code')}${box('y', '1 to 2 hours', 'internet access per session')}</div>
+<p>The training sessions take place over 32 Sundays, from January to late August, excluding communicated examination weeks. Our academy website has the detailed training calendar for your reference. The sessions will be conducted online via the Google Meet video conference app at 4:00 PM GMT+3, accessed with the learner’s Academy Access Code and email. This letter is a kind request to grant ${n} permission to access the internet for 1 to 2 hours on Sundays and on the last Saturday of every month.</p>
+<p>We believe that this training program will greatly benefit their skills and enhance their academic and personal growth. Rest assured that the training sessions will not interfere with the learner’s academic schedule, as they will take place outside of regular school hours.</p>
+<p>Please find the academy link for your review: <b class="k">academy.debatefoster.org</b>. We would be grateful if you could grant them permission to participate in this enriching opportunity.</p>
+<p>Thank you for considering the request. We look forward to your positive response. Reach us at <b class="k">info@debatefoster.org</b> for any inquiries. Further contact persons are on the website.</p>
+<p>Best regards,</p><p class="l sg"><b class="v">Rean Joash Mabonga</b></p><p class="l">Team Lead, Debate Foster</p><p class="sm">Learners: the link to our Discord server is in your portal when you log in.</p></div></div>`;
+  }
+  // a very long school name must never push the signature into the footer
+  function fit(root) { const t = $('.tx', root), pg = $('.ltr', root); let z = 10.5; while (z > 8 && t.offsetTop + t.scrollHeight > pg.offsetHeight * .945) { z -= .25; t.style.fontSize = z + 'pt'; } }
+  function printLetter(r, b) {
+    let p = $('#printbox'); if (!p) { p = document.createElement('div'); p.id = 'printbox'; document.body.appendChild(p); }
+    const st = document.createElement('style'), was = document.title; st.textContent = '@media print{@page{size:A4 portrait;margin:0}body.print-cert #printbox .ltr{width:210mm;height:297mm;transform:none}}';
+    p.innerHTML = letter(r); document.head.appendChild(st); p.style.cssText = 'display:block;position:absolute;left:-9999px;top:0'; fit(p); p.style.cssText = ''; document.title = 'Request letter - ' + r.name; document.body.classList.add('print-cert');
+    const done = () => { document.body.classList.remove('print-cert'); p.innerHTML = ''; st.remove(); document.title = was; window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done);
+    Promise.all($$('img', p).map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(() => setTimeout(() => { window.print(); b.disabled = false; b.textContent = 'Print the letter'; }, 120));
+  }
+  function open(b) {
+    const t = b.textContent; b.innerHTML = spin; b.disabled = true;
+    api('schoolLetter', S.tok, S.viewAs || '').then(r => load(r).then(() => {
+      b.textContent = t; b.disabled = false;
+      const d = openModal(`<div class="hd"><h3>Letter to your school</h3><p class="meta">Check your name and school, print it, and hand it to your school administration. The date is always the day you print. To keep a copy, choose "Save as PDF" in the print window.</p></div><div class="bd"><div class="lprev">${letter(r)}</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="btn gold" id="lpr">Print the letter</button><span class="meta">Something wrong? Write to <a href="mailto:${esc(S.pub.cfg.contact)}">${esc(S.pub.cfg.contact)}</a>.</span></div></div>`, 'wide');
+      const v = $('.lprev', d), l = $('.ltr', v), size = () => { if (!v.isConnected) return window.removeEventListener('resize', size); const k = Math.min(1, v.clientWidth / l.offsetWidth); l.style.transform = 'scale(' + k + ')'; l.style.marginLeft = Math.max(0, (v.clientWidth - l.offsetWidth * k) / 2) + "px"; v.style.height = l.offsetHeight * k + 'px'; }; size(); fit(v); window.addEventListener('resize', size);
+      $('#lpr', d).onclick = e => { e.currentTarget.innerHTML = spin; e.currentTarget.disabled = true; printLetter(r, e.currentTarget); };
+    })).catch(e => { b.textContent = t; b.disabled = false; toast(e.message); });
+  }
+  return {
+    /* last section of an active, school-level Foster's page */
+    foster: d => {
+      const body = $('#portal .pbody'); if (!d.letter || !body) return; const n = document.createElement('div'); n.className = 'panel'; n.id = 'sletter';
+      n.innerHTML = `<h3>Letter to your school</h3><p style="margin:0 0 12px">A request letter from Debate Foster, asking your school to let you attend classes. It is filled in with your details, ready to print and hand to your school administration.</p>${d.profile.school ? `<p class="meta" style="margin:0 0 14px">${esc(d.profile.name)}, ${esc(d.profile.school)}</p><button class="btn navy" id="lop">Open the letter</button>` : `<div class="msg info">We do not have your school yet. Write to <a href="mailto:${esc(S.pub.cfg.contact)}">${esc(S.pub.cfg.contact)}</a> and we will add it.</div>`}`;
+      body.appendChild(n); const b = $('#lop', n); if (b) b.onclick = () => open(b);
+    },
+    /* public page, under the coaches */
+    invite: c => { const t = $('#teams'); if (!t || !c.coachApply) return; t.insertAdjacentHTML('beforeend', '<div class="cjoin"><div><h3>Coach with us</h3><p>Never been a Foster, but you know debate? Apply to coach at the Academy.</p></div><button class="btn navy" id="cjn">Apply to coach</button></div>'); $('#cjn').onclick = apply; },
+    /* admin */
+    admin: () => {
+      const P = $('#portal'), after = $$('.pbody > .panel', P).find(p => /^Assistant coach app/.test(($('h3', p) || {}).textContent || '')); if (!after) return; const n = document.createElement('div'); n.className = 'panel'; n.innerHTML = '<h3>Coach applications</h3><div class="dk" id="capp">' + spin + '</div>'; after.after(n);
+      const draw = () => api('coachApplications', S.tok).then(l => {
+        const b = $('#capp', n); if (!b) return; DFN.badge('Applicants', l.filter(x => x.status === 'Pending').length);
+        b.innerHTML = l.length ? l.map(x => `<div class="capp"><div class="top"><div><b>${esc(x.name)}</b> <span class="st ${x.status === 'Approved' ? 'done' : x.status === 'Rejected' ? 'blk' : 'wait'}">${esc(x.status)}</span>${x.code ? ` <span class="st up">${esc(x.code)}</span>` : ''}<div class="meta">${[x.org, String(x.when).slice(0, 10)].filter(Boolean).map(esc).join(', ')}</div><div class="meta"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a>, ${esc(x.phone)}${/^https?:\/\//i.test(x.link) ? `, <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">their link</a>` : ''}</div></div><div class="acts">${x.status === 'Pending' ? `<button class="btn gold sm" data-cay="${x.row}">Approve</button> <button class="btn line sm" data-can="${x.row}">Reject</button>` : ''}</div></div>${x.note ? `<div class="msg info">${esc(x.note)}</div>` : ''}<details ${x.status === 'Pending' ? 'open' : ''}><summary>Experience and bio</summary><p>${esc(x.experience)}</p><p><b>Bio for the site:</b> ${esc(x.bio)}</p></details></div>`).join('') : '<span class="meta">No applications yet. People who were never Fosters can apply from the public page.</span>';
+        const act = (sel, k, how) => $$(sel, b).forEach(y => y.onclick = () => { const o = y.textContent; $$('button', y.parentElement).forEach(q => { q.disabled = true; }); y.innerHTML = spin; api('reviewCoachApplication', S.tok, +y.dataset[k], how).then(r => { toast(r.message); draw(); }).catch(e => { toast(e.message); $$('button', y.parentElement).forEach(q => { q.disabled = false; }); y.textContent = o; }); });
+        act('[data-cay]', 'cay', 'approve'); act('[data-can]', 'can', 'reject');
+      }).catch(e => { const b = $('#capp', n); if (b) b.innerHTML = '<span class="meta">' + esc(e.message) + '</span>'; });
+      setTimeout(draw, 0);
+    }
+  };
+  function apply() {
+    const d = openModal(`<div class="hd"><h3>Apply to coach</h3><p class="meta">For people who have never been Fosters. Graduates apply from their own portal. We read every application and reply by email.</p></div><div class="bd"><form class="f" id="caf" style="border:0;box-shadow:none;padding:0" novalidate><div class="full"><label for="ca1">Full name</label><input id="ca1" name="name" maxlength="80" autocomplete="name" placeholder="First and last name"></div><div><label for="ca2">Email</label><input id="ca2" name="email" type="email" maxlength="120" autocomplete="email"></div><div><label for="ca3">WhatsApp number</label><input id="ca3" name="phone" maxlength="30" autocomplete="tel" placeholder="+256..."></div><div class="full"><label for="ca4">Where you study or work (optional)</label><input id="ca4" name="org" maxlength="120"></div><div class="full"><label for="ca5">Your debating, judging or coaching experience</label><textarea id="ca5" name="experience" rows="4" maxlength="1500"></textarea></div><div class="full"><label for="ca6">Short bio</label><textarea id="ca6" name="bio" rows="3" maxlength="1200"></textarea><div class="meta">Shown on the site if you are approved.</div></div><div class="full"><label for="ca7">Link to a CV, profile or video (optional)</label><input id="ca7" name="link" type="url" maxlength="300" placeholder="https://"></div><div aria-hidden="true" style="position:absolute;left:-9999px"><input name="website" tabindex="-1" autocomplete="off"></div><div class="full"><label style="display:flex;gap:10px;font-weight:600"><input type="checkbox" name="consent"> I confirm my details are correct. Classes are on Sundays, 4 to 6 pm East Africa Time.</label></div><div class="full" id="camsg" aria-live="polite"></div><div class="full"><button class="btn royal" id="cago" type="submit">Send application</button></div></form></div>`, 'wide');
+    const f = $('#caf', d), b = $('#cago', d);
+    f.oninput = e => { e.target.classList.remove("err"); $("#camsg", d).innerHTML = ""; };
+    f.onsubmit = e => {
+      e.preventDefault(); const o = { consent: f.elements.consent.checked }; ['name', 'email', 'phone', 'org', 'experience', 'bio', 'link', 'website'].forEach(k => { o[k] = f.elements[k].value; });
+      $$('.err', f).forEach(x => x.classList.remove('err')); b.disabled = true; b.innerHTML = spin + ' Sending';
+      api('submitCoachApplication', o).then(r => {
+        $('#camsg', d).innerHTML = `<div class="msg ${r.ok ? 'ok' : 'bad'}">${esc(r.message)}</div>`; if (r.ok) { f.reset(); b.textContent = 'Sent'; return; }
+        b.disabled = false; b.textContent = 'Send application'; const x = r.field && f.elements[r.field]; if (x) { x.classList.add('err'); x.focus(); }
+      }).catch(er => { $('#camsg', d).innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; b.disabled = false; b.textContent = 'Send application'; });
+    };
+  }
 })();
 
 window.DF = { ic: ic, pictureOf: pictureOf, $: $, $$: $$, S: S, api: api, esc: esc, toast: toast, spin: spin, openModal: openModal, closeModal: closeModal, fmtD: fmtD, loadCoach: loadCoach, loadAlumni: loadAlumni, openPortal: openPortal };
